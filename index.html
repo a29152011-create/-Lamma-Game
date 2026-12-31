@@ -2,334 +2,183 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لَمّة LAMMA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19092f">
+<title>سهرة | SAHRA</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#170c30,#49216d,#21103c);color:white;font-family:Arial;text-align:center;padding:15px;min-height:100vh}
-header{padding:18px}
-h1{font-size:42px;margin:5px;color:#e5c4ff}
-h2{color:#e4c6ff}
-.card{max-width:500px;margin:15px auto;background:#2b1648;border:1px solid #75469c;border-radius:20px;padding:20px;box-shadow:0 8px 25px #0005}
-input,select{width:100%;padding:14px;margin:7px 0;border:0;border-radius:10px;font-size:16px}
-button{width:100%;padding:14px;margin:6px 0;border:0;border-radius:12px;background:#914bda;color:white;font-size:17px;font-weight:bold}
-button.green{background:#218b61}
-button.red{background:#b93658}
-button.gray{background:#514064}
-.hidden{display:none}
-.player{padding:12px;margin:6px;background:#493064;border-radius:10px}
-.question{font-size:24px;line-height:1.8;margin:25px 0}
-.info{color:#d4b8f5}
-.score{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #65447d}
-.small{font-size:13px;color:#cbb6df}
+:root{--bg:#140829;--panel:rgba(24,11,48,.9);--line:rgba(255,255,255,.14);--pink:#e449b8;--purple:#7d3cff;--green:#27c46b;--text:#fff;--muted:#cbb9e8}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{margin:0;min-height:100vh;padding:16px;color:var(--text);background:radial-gradient(circle at 15% 10%,#e449b83b,transparent 38%),radial-gradient(circle at 85% 85%,#7d3cff4a,transparent 40%),linear-gradient(155deg,#140829,#3a0d5c 55%,#8c1758)}
+.app{width:min(100%,620px);margin:auto;display:grid;gap:14px}
+.topbar,.card{background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 36px #0005;backdrop-filter:blur(12px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-radius:18px}
+.brand{font-weight:900;font-size:1.2rem}.badge{font-size:.75rem;padding:5px 10px;border-radius:99px;background:#ffffff18;color:var(--muted)}
+.card{padding:18px;border-radius:22px}.hidden{display:none!important}
+h2{margin:0 0 8px}p,.muted{color:var(--muted);font-size:.9rem;line-height:1.5}
+.tabs,.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button,input,select{font:inherit}button{cursor:pointer;color:white}
+.tab,.chip,.tile{border:1px solid var(--line);background:#ffffff0e;color:white;border-radius:13px;padding:10px;font-weight:700}
+.tab.active,.chip.active,.tile.selected{background:linear-gradient(135deg,var(--pink),var(--purple));border-color:transparent}
+label{display:block;color:var(--muted);font-size:.86rem;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#10051f;color:white;outline:none}
+.avatars,.chips{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 10px}
+.avatar{flex:0 0 48px;width:48px;height:48px;border-radius:50%;border:2px solid transparent;background:#ffffff18;font-size:1.4rem}
+.avatar.selected{border-color:white;box-shadow:0 0 0 3px var(--pink)}
+.chips{flex-wrap:wrap}.chip{font-size:.8rem;padding:7px 10px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:260px;overflow:auto}
+.tile{text-align:right;padding:11px}.tile strong,.tile small{display:block}.tile small{font-size:.75rem;color:var(--muted);font-weight:400;margin-top:4px}
+.btn{width:100%;border:0;border-radius:14px;padding:12px 14px;margin-top:11px;background:linear-gradient(135deg,var(--pink),var(--purple));font-weight:850}
+.green{background:linear-gradient(135deg,#27c46b,#159957)}.ghost{background:#ffffff13;border:1px solid var(--line)}
+.roomcode{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;background:#0005;border:1px dashed #ffffff55;border-radius:14px}
+.code{font-weight:950;font-size:1.35rem;letter-spacing:3px;color:#ffd1f2}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.85rem;margin:12px 0}
+.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.player,.rank{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-radius:13px;background:#ffffff12;border:1px solid var(--line)}
+.player.active{border-color:#ff9ce3;background:#e449b82b}.player button{border:0;background:transparent;padding:0 4px}
+.question{padding:20px 14px;text-align:center;background:#080314e8;border:2px solid #e449b8a6;border-radius:18px;margin:12px 0}
+.timer{width:62px;height:62px;margin:0 auto 10px;border:4px solid #ffd43b;border-radius:50%;display:grid;place-items:center;color:#ffd43b;font-weight:900;font-size:1.25rem}
+.qtype{color:#ff9ce3;font-weight:800;font-size:.84rem}.qtext{font-size:1.2rem;font-weight:900;line-height:1.6;margin:7px 0}.qguide{color:var(--muted);font-size:.85rem}
+.status{min-height:22px;text-align:center;color:#9df5be;font-size:.85rem;margin-top:8px}
+.smallbtn{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#ffffff14}
+@media(max-width:420px){body{padding:10px}.card{padding:14px}.topbar{padding:11px}.badge{font-size:.68rem}.players{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<div class="app">
+<header class="topbar"><div class="brand">🎮 سهرة | SAHRA</div><div class="badge" id="modeBadge">وضع محلي • جهاز واحد</div></header>
 
-<header>
-<div style="font-size:55px">🎲</div>
-<h1>لَمّة</h1>
-<p>جمعتنا أحلى لعبة ❤️</p>
-</header>
-
-<section id="home" class="card">
-<h2>اختار طريقة اللعب</h2>
-<button onclick="show('offline')">📱 لعب بدون إنترنت</button>
-<button onclick="show('online')">🌐 لعب أونلاين</button>
+<section class="card" id="lobby">
+  <div class="tabs"><button class="tab active" id="createTab" type="button">＋ إنشاء غرفة</button><button class="tab" id="joinTab" type="button">↳ انضمام بكود</button></div>
+  <label>شخصيتك</label><div class="avatars" id="avatars"></div>
+  <label for="playerName">اسم اللاعب</label><input id="playerName" maxlength="20" placeholder="اكتب اسمك">
+  <div id="createFields">
+    <label for="system">نظام اللعب</label><select id="system"><option value="marathon">وضع السهرة — ألعاب متنوعة</option><option value="solo">فردي — ترتيب بالنقاط</option><option value="teams">فريقان — A ضد B</option></select>
+    <label>اختار الألعاب المتاحة في السهرة</label><div class="chips" id="categories"></div><div class="games" id="games"></div>
+    <label for="rounds">عدد الجولات</label><select id="rounds"><option>5</option><option selected>8</option><option>12</option></select>
+    <button class="btn green" id="createBtn">إنشاء الغرفة</button>
+  </div>
+  <div id="joinFields" class="hidden"><label for="joinCode">كود الغرفة</label><input id="joinCode" maxlength="8" placeholder="مثال: SH482"><button class="btn" id="joinBtn">انضمام</button><p>ملاحظة: هذا الإصدار المحلي يعمل على نفس المتصفح والجهاز. للعب من أجهزة مختلفة يلزم إعداد Firebase.</p></div>
 </section>
 
-<section id="offline" class="card hidden">
-<h2>👥 اللاعبين</h2>
-<input id="playerName" placeholder="اسم اللاعب">
-<button onclick="addPlayer()">إضافة لاعب ➕</button>
-<div id="playerList"></div>
-<h2>🎮 اختار اللعبة</h2>
-<select id="gameType">
-<option value="spy">🕵️ الجاسوس والكلمة السرية</option>
-<option value="truth">❤️ الصراحة</option>
-<option value="dare">🔥 التحديات</option>
-<option value="quiz">🧠 معلومات عامة</option>
-<option value="all">🎲 كل الألعاب</option>
-</select>
-<h2>📚 الفئة</h2>
-<select id="category">
-<option value="all">كل الفئات</option>
-<option value="animals">🐾 حيوانات</option>
-<option value="movies">🎬 أفلام</option>
-<option value="food">🍲 أكلات مصرية</option>
-<option value="clothes">👕 ملابس</option>
-<option value="places">🌍 أماكن</option>
-<option value="jobs">💼 وظائف</option>
-<option value="sports">⚽ رياضة</option>
-</select>
-<h2>إعدادات الجاسوس</h2>
-<select id="spyCount">
-<option value="1">جاسوس واحد</option>
-<option value="2">جاسوسان</option>
-<option value="3">ثلاثة جواسيس</option>
-</select>
-<button class="green" onclick="start()">ابدأ اللعبة 🚀</button>
-<button class="gray" onclick="show('home')">رجوع</button>
+<section class="card hidden" id="game">
+  <div class="roomcode"><div><div class="muted">كود الغرفة</div><div class="code" id="codeText"></div></div><button class="tab active" id="copyBtn">نسخ الكود</button></div>
+  <div class="meta"><span id="roundText"></span><span id="turnText"></span></div>
+  <h3>اللاعبون</h3><div class="players" id="players"></div>
+  <div class="question"><div class="timer" id="timer">30</div><div class="qtype" id="qtype">جاهزون؟</div><div class="qtext" id="qtext">ابدأ بسحب بطاقة جديدة</div><div class="qguide" id="qguide"></div></div>
+  <button class="btn green" id="drawBtn">🎴 اسحب بطاقة</button>
+  <div class="actions"><button class="btn" id="pointBtn">＋ نقطة للدور الحالي</button><button class="btn ghost" id="nextBtn">الدور التالي ←</button></div>
+  <div class="actions"><button class="btn ghost" id="pauseBtn">إيقاف المؤقت</button><button class="btn ghost" id="leaderBtn">🏆 الترتيب</button></div>
+  <button class="btn ghost" id="backLobbyBtn">العودة للرئيسية</button><div class="status" id="status"></div>
 </section>
 
-<section id="online" class="card hidden">
-<h2>🌐 اللعب أونلاين</h2>
-<p>سنجهز اتصال Firebase المجاني في الخطوة الخاصة به.</p>
-<input id="onlineName" placeholder="اسمك داخل اللعبة">
-<button onclick="alert('سنربط هذا الزر بغرف Firebase بعد إعداد المشروع')">إنشاء غرفة</button>
-<input id="roomCode" placeholder="أدخل كود الغرفة">
-<button onclick="alert('الانضمام للأونلاين يحتاج إعداد Firebase أولاً')">انضمام للغرفة</button>
-<p class="small">الغرف المباشرة والمزامنة ستعمل بعد ربط Firebase.</p>
-<button class="gray" onclick="show('home')">رجوع</button>
+<section class="card hidden" id="leaderboard">
+  <h2>🏆 ترتيب السهرة</h2><p id="winnerText"></p><div id="ranks"></div>
+  <button class="btn green" id="returnBtn">العودة للغرفة</button>
+  <button class="btn ghost" id="newRoomBtn">إنهاء والعودة للرئيسية</button>
 </section>
-
-<section id="game" class="card hidden">
-<p id="roundInfo" class="info"></p>
-<h2 id="currentPlayer"></h2>
-<div id="question" class="question"></div>
-<button onclick="nextQuestion()">التالي ➡️</button>
-<button class="green" onclick="addPoint()">⭐ إضافة نقطة</button>
-<button class="gray" onclick="showRanking()">🏆 ترتيب اللاعبين</button>
-<button class="red" onclick="startVote()">🗳️ التصويت</button>
-<button class="gray" onclick="show('offline')">القائمة الرئيسية</button>
-</section>
-
-<section id="secret" class="card hidden">
-<h2>🔒 تعليمات سرية</h2>
-<p id="secretPlayer"></p>
-<div class="question" id="secretMessage">اضغط لعرض مهمتك</div>
-<button onclick="revealSecret()">👁️ عرض المهمة</button>
-<button class="green" onclick="nextSecret()">اللاعب التالي</button>
-</section>
-
-<section id="vote" class="card hidden">
-<h2>🗳️ التصويت</h2>
-<p>اختار الشخص الذي تشك فيه</p>
-<div id="voteList"></div>
-<p id="voteMessage"></p>
-<button class="green" onclick="finishVote()">كشف النتيجة</button>
-<button class="gray" onclick="show('game')">رجوع</button>
-</section>
-
-<section id="ranking" class="card hidden">
-<h2>🏆 ترتيب اللاعبين</h2>
-<div id="rankingList"></div>
-<button class="green" onclick="show('game')">رجوع</button>
-<button class="red" onclick="resetGame()">جولة جديدة</button>
-</section>
-
+</div>
 <script>
-const data={
-animals:["أسد","فيل","قطة","حصان","جمل","نمر","أرنب","تمساح"],
-movies:["الفيل الأزرق","عسل أسود","إكس لارج","الناظر","اللمبي","كده رضا"],
-food:["كشري","ملوخية","فول","طعمية","محشي","كشري إسكندراني","فتة"],
-clothes:["قميص","بنطلون","جاكيت","حذاء","قبعة","فستان"],
-places:["القاهرة","الإسكندرية","الأهرامات","شرم الشيخ","الأقصر"],
-jobs:["طبيب","مهندس","مدرس","طيار","شرطي","محامي"],
-sports:["كرة القدم","السباحة","كرة السلة","التنس","الملاكمة"]
-};
-
-const truth=[
-"ما أكبر سر تحتفظ به؟",
-"من أكثر شخص تثق فيه؟",
-"ما أكثر موقف محرج حدث لك؟",
-"ما حلمك الأكبر؟",
-"ما أكثر شيء تخاف منه؟",
-"من أقرب صديق لك؟",
-"ما الشيء الذي تريد تغييره في حياتك؟",
-"ما أجمل ذكرى عندك؟"
+"use strict";
+const AVATARS=["😎","👑","🔥","🦅","🎭","⚡","🎯","🦁","🕵️","🎨","🧠","🏆"];
+const CATS=[["all","الكل"],["act","🎨 تمثيل"],["secret","🕵️ خداع"],["word","💬 كلمات"],["mind","🧠 ذكاء"],["social","❤️ معرفة"],["fun","🎉 تحديات"]];
+const GAMES=[
+["mime","بدون كلام","act","مثّل الكلمة دون كلام.","مثّل مذيع أخبار يتحدث عن اختفاء البيتزا"],
+["draw","ارسم وخمّن","act","ارسم والباقون يخمّنون.","ارسم شمسًا ترتدي نظارة"],
+["chain","تمثيل بالسلسلة","act","كل لاعب يقلّد الحركة السابقة ويضيف حركة.","ابدأ بتمثيل شخص يفتح بابًا ثقيلًا"],
+["fake","الرسام المزيف","secret","حاولوا اكتشاف من لا يعرف الكلمة.","اختاروا كلمة سرية واجعلوا لاعبًا واحدًا لا يعرفها"],
+["spy","الجاسوس","secret","اسألوا أسئلة لاكتشاف الجاسوس.","المكان: حديقة عامة — اكتشفوا الجاسوس"],
+["truth","صدق أم كذب","secret","احكِ عبارة وصوّتوا: حقيقة أم كذبة.","قل معلومة طريفة عن نفسك والباقون يخمّنون"],
+["taboo","كلمات ممنوعة","word","اشرح دون استخدام الكلمات المحظورة.","اشرح كلمة (مدرسة) دون: طالب، فصل، مدرس"],
+["letters","حرف وتحدي","word","اذكر إجابات تبدأ بالحرف المحدد.","حرف س: اسم، بلد، أكلة"],
+["quick","خمس إجابات","word","اذكر أكبر عدد من الإجابات بسرعة.","اذكر خمسة أشياء تجدها في المطبخ"],
+["memory","حرب الذاكرة","mind","كرر السلسلة وأضف عنصرًا جديدًا.","تفاحة، كتاب، قمر — كررها وأضف كلمة"],
+["code","فك الشفرة","mind","حل اللغز المنطقي.","ما العدد التالي: 2، 4، 8، 16؟"],
+["estimate","كم تتوقع؟","mind","الأقرب للتقدير يحصل على النقطة.","كم يومًا في السنة الكبيسة؟"],
+["flags","سباق الأعلام","mind","تعرّف على البلد من وصف العلم.","علم فيه أحمر وأبيض وأسود: اذكر بلدًا مناسبًا"],
+["know","مين يعرفني؟","social","توقّع إجابة اللاعب المختار.","ما الهواية التي يفضلها اللاعب الحالي؟"],
+["majority","رأي الأغلبية","social","حاول مطابقة رأي أغلب اللاعبين.","اختاروا: البحر أم الجبل؟ ثم اكشفوا الأغلبية"],
+["compliment","كلمة لطيفة","social","اذكر ميزة إيجابية في لاعب آخر.","قل شيئًا إيجابيًا عن مهارة لاعب تختاره"],
+["balance","تحدي التوازن","fun","تحدٍ آمن وبسيط؛ يمكن تخطيه.","قف على قدم واحدة لثوانٍ قليلة إن كان ذلك مريحًا"],
+["story","قصة بكلمة","fun","كل لاعب يضيف كلمة لتكوين قصة.","ابدأ القصة بكلمة: في يومٍ ما"],
+["sound","قلّد الصوت","fun","قلّد صوت شيء أو حيوان دون مبالغة.","قلّد صوت قطار أو عصفور"],
+["riddle","لغز سريع","mind","أجب عن اللغز قبل انتهاء الوقت.","شيء له أسنان ولا يعض، ما هو؟"]
 ];
-
-const dares=[
-"غن أغنية لمدة 20 ثانية.",
-"قلد أحد الموجودين.",
-"احك نكتة تضحك الجميع.",
-"تحدث بصوت طفل لمدة دقيقة.",
-"ارقص لمدة 15 ثانية.",
-"قل ثلاث صفات جميلة في الشخص بجانبك.",
-"مثل مشهدًا سينمائيًا.",
-"تحدث دون أن تضحك لمدة دقيقة."
-];
-
-const quiz=[
-"ما عاصمة مصر؟",
-"كم عدد أيام السنة العادية؟",
-"ما أكبر كوكب في المجموعة الشمسية؟",
-"ما الحيوان المعروف بسفينة الصحراء؟",
-"كم عدد ألوان قوس قزح؟",
-"ما عاصمة السعودية؟"
-];
-
-let players=[];
-let points={};
-let turn=0;
-let round=1;
-let spies=[];
-let secretWord="";
-let votes={};
-let currentDeck=[];
-let secretOrder=[];
-let secretIndex=0;
-let gameType="spy";
-
-function show(id){
- document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
+const PROMPTS=Object.fromEntries(CATS.filter(c=>c[0]!=="all").map(c=>[c[0],GAMES.filter(g=>g[2]===c[0])]));
+let avatar=AVATARS[0],category="all",selected=new Set(GAMES.map(g=>g[0]));
+let playerId="p_"+Math.random().toString(36).slice(2,10),room=null,seconds=30,tick=null,paused=false,tab="create";
+const $=id=>document.getElementById(id);
+const safeName=s=>String(s||"لاعب").trim().slice(0,20)||"لاعب";
+function show(which){["lobby","game","leaderboard"].forEach(id=>$(id).classList.toggle("hidden",id!==which));}
+function renderLobby(){
+ $("avatars").replaceChildren();AVATARS.forEach(a=>{let b=document.createElement("button");b.className="avatar"+(a===avatar?" selected":"");b.textContent=a;b.type="button";b.onclick=()=>{avatar=a;renderLobby()};$("avatars").append(b)});
+ $("categories").replaceChildren();CATS.forEach(([id,label])=>{let b=document.createElement("button");b.className="chip"+(category===id?" active":"");b.textContent=label;b.onclick=()=>{category=id;renderLobby()};$("categories").append(b)});
+ $("games").replaceChildren();GAMES.filter(g=>(category==="all"||g[2]===category)).forEach(g=>{let b=document.createElement("button");b.className="tile"+(selected.has(g[0])?" selected":"");b.innerHTML=`<strong>${g[1]}</strong><small>${g[3]}</small>`;b.onclick=()=>{selected.has(g[0])?selected.delete(g[0]):selected.add(g[0]);renderLobby()};$("games").append(b)});
 }
-
-function addPlayer(){
- let input=document.getElementById("playerName");
- let name=input.value.trim();
- if(!name)return alert("اكتب اسم اللاعب");
- if(players.includes(name))return alert("الاسم موجود");
- players.push(name);
- points[name]=0;
- input.value="";
- renderPlayers();
+function persist(){if(room)localStorage.setItem("sahra_room_"+room.code,JSON.stringify(room))}
+function makeCode(){let code;do{code="SH"+Math.floor(1000+Math.random()*9000)}while(localStorage.getItem("sahra_room_"+code));return code}
+function createRoom(){
+ if(!selected.size){alert("اختار لعبة واحدة على الأقل");return}
+ const p={id:playerId,name:safeName($("playerName").value),avatar,score:0,team:"A"};
+ room={code:makeCode(),system:$("system").value,round:1,totalRounds:Number($("rounds").value),turnIndex:0,gameIds:[...selected],players:[p],card:null};
+ persist();enterGame();
 }
-
-function renderPlayers(){
- document.getElementById("playerList").innerHTML=
- players.map((p,i)=>`<div class="player">${i+1} - ${escapeHTML(p)}</div>`).join("");
+function joinRoom(){
+ const code=$("joinCode").value.trim().toUpperCase(),saved=localStorage.getItem("sahra_room_"+code);
+ if(!/^SH\d{4}$/.test(code)){alert("الكود يجب أن يكون مثل SH1234");return}
+ if(!saved){alert("لم يتم العثور على الغرفة في هذا المتصفح. الغرف المحلية لا تنتقل بين الأجهزة.");return}
+ room=JSON.parse(saved);room.players=room.players||[];
+ if(room.players.some(p=>p.id===playerId)){enterGame();return}
+ if(room.players.length>=15){alert("الغرفة وصلت للحد الأقصى: 15 لاعبًا");return}
+ room.players.push({id:playerId,name:safeName($("playerName").value),avatar,score:0,team:room.players.length%2?"B":"A"});
+ persist();enterGame();
 }
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+function enterGame(){show("game");$("modeBadge").textContent="محلي • حتى 15 لاعبًا";$("codeText").textContent=room.code;renderRoom();startTimer()}
+function renderRoom(){
+ if(!room)return;
+ $("roundText").textContent=`الجولة ${room.round} / ${room.totalRounds}`;
+ const active=room.players[room.turnIndex%room.players.length];
+ $("turnText").textContent="الدور: "+(active?.name||"-");
+ $("players").replaceChildren();
+ room.players.forEach((p,i)=>{let d=document.createElement("div");d.className="player"+(i===room.turnIndex?" active":"");let left=document.createElement("span");left.textContent=`${p.avatar} ${p.name}${room.system==="teams"?" · فريق "+p.team:""}`;let score=document.createElement("strong");score.textContent=p.score+" نقطة";d.append(left,score);$("players").append(d)});
+ if(room.card){$("qtype").textContent=room.card.name;$("qtext").textContent=room.card.prompt;$("qguide").textContent=room.card.guide}else{$("qtype").textContent="جاهزون للسهرة؟";$("qtext").textContent="اضغط «اسحب بطاقة» لبدء الجولة";$("qguide").textContent=""}
+ $("timer").textContent=seconds;
 }
-
-function shuffle(a){
- return [...a].sort(()=>Math.random()-.5);
+function drawCard(){
+ const pool=room.gameIds.map(id=>GAMES.find(g=>g[0]===id)).filter(Boolean);
+ const g=pool[Math.floor(Math.random()*pool.length)];
+ room.card={name:g[1],guide:g[3],prompt:g[4]};seconds=30;persist();renderRoom();startTimer();setStatus("تم سحب بطاقة جديدة 🎴");
 }
-
-function start(){
- if(players.length<3)return alert("أضف 3 لاعبين على الأقل");
- gameType=document.getElementById("gameType").value;
- turn=0;round=1;
- if(gameType==="spy"){
-  startSpy();
- }else{
-  buildDeck();
-  show("game");
-  nextQuestion();
- }
+function awardPoint(){
+ if(!room?.players.length)return;
+ const active=room.players[room.turnIndex%room.players.length];
+ if(room.system==="teams"){room.players.filter(p=>p.team===active.team).forEach(p=>p.score++);setStatus("تمت إضافة نقطة لكل لاعب في الفريق "+active.team)}
+ else{active.score++;setStatus("تمت إضافة نقطة إلى "+active.name)}
+ persist();renderRoom();
 }
-
-function buildDeck(){
- let cat=document.getElementById("category").value;
- let questions=[];
- if(gameType==="truth"||gameType==="all")questions.push(...truth);
- if(gameType==="dare"||gameType==="all")questions.push(...dares);
- if(gameType==="quiz"||gameType==="all")questions.push(...quiz);
- if(gameType==="all"||gameType==="spy"){
-  Object.keys(data).forEach(k=>{
-   if(cat==="all"||cat===k)questions.push(...data[k].map(w=>"اذكر شيئًا متعلقًا بالكلمة: "+w));
-  });
- }
- currentDeck=shuffle(questions);
+function nextTurn(){
+ if(!room?.players.length)return;
+ room.turnIndex=(room.turnIndex+1)%room.players.length;
+ if(room.turnIndex===0&&room.round<room.totalRounds)room.round++;
+ else if(room.turnIndex===0&&room.round===room.totalRounds){setStatus("انتهت الجولات! اعرض الترتيب لمعرفة البطل 🏆")}
+ seconds=30;persist();renderRoom();startTimer();
 }
-
-function nextQuestion(){
- if(!currentDeck.length){
-  buildDeck();
-  round++;
- }
- document.getElementById("roundInfo").textContent="الجولة "+round;
- document.getElementById("currentPlayer").textContent="دور: "+players[turn];
- document.getElementById("question").textContent=currentDeck.pop();
- turn=(turn+1)%players.length;
+function startTimer(){clearInterval(tick);paused=false;$("pauseBtn").textContent="إيقاف المؤقت";tick=setInterval(()=>{if(!paused&&seconds>0){seconds--;$("timer").textContent=seconds;if(seconds===0)setStatus("انتهى الوقت! ⏰")}},1000)}
+function setStatus(t){$("status").textContent=t}
+async function copyCode(){const text=`انضم إلى سهرة! كود الغرفة: ${room.code}`;try{await navigator.clipboard.writeText(text);setStatus("تم نسخ كود الغرفة")}catch{setStatus("الكود: "+room.code)}}
+function showRanks(){
+ clearInterval(tick);show("leaderboard");
+ const sorted=[...room.players].sort((a,b)=>b.score-a.score);$("ranks").replaceChildren();
+ if(room.system==="teams"){const scores={A:0,B:0};room.players.forEach(p=>scores[p.team]+=p.score);$("winnerText").textContent=scores.A===scores.B?"تعادل بين الفريقين":`الفائز: الفريق ${scores.A>scores.B?"A":"B"}`;$("ranks").innerHTML=`<div class="rank"><b>الفريق A</b><b>${scores.A} نقطة</b></div><div class="rank"><b>الفريق B</b><b>${scores.B} نقطة</b></div>`;return}
+ $("winnerText").textContent=sorted[0]?`بطل السهرة: ${sorted[0].avatar} ${sorted[0].name}`:"لا يوجد لاعبون";
+ sorted.forEach((p,i)=>{let d=document.createElement("div");d.className="rank";let a=document.createElement("span"),b=document.createElement("b");a.textContent=`${["🥇","🥈","🥉"][i]||"#"+(i+1)} ${p.avatar} ${p.name}`;b.textContent=p.score+" نقطة";d.append(a,b);$("ranks").append(d)});
 }
-
-function addPoint(){
- let p=players[(turn-1+players.length)%players.length];
- points[p]++;
- alert("⭐ نقطة لـ "+p);
-}
-
-function startSpy(){
- let cat=document.getElementById("category").value;
- let keys=Object.keys(data);
- if(cat==="all")cat=keys[Math.floor(Math.random()*keys.length)];
- let words=data[cat];
- secretWord=words[Math.floor(Math.random()*words.length)];
- let count=Math.min(Number(document.getElementById("spyCount").value),players.length-1);
- spies=shuffle(players).slice(0,count);
- secretOrder=shuffle(players);
- secretIndex=0;
- show("secret");
- displaySecret();
-}
-
-function displaySecret(){
- document.getElementById("secretPlayer").textContent=
- "مرر الهاتف إلى: "+secretOrder[secretIndex];
- document.getElementById("secretMessage").textContent="اضغط عرض المهمة بعد استلام الهاتف";
-}
-
-function revealSecret(){
- let p=secretOrder[secretIndex];
- document.getElementById("secretMessage").textContent=
- spies.includes(p)?"🕵️ أنت الجاسوس! حاول اكتشاف الكلمة.":"🔑 الكلمة السرية: "+secretWord;
-}
-
-function nextSecret(){
- secretIndex++;
- if(secretIndex>=secretOrder.length){
-  startSpyRound();
-  return;
- }
- displaySecret();
-}
-
-function startSpyRound(){
- show("game");
- document.getElementById("roundInfo").textContent="🕵️ بدأت جولة الجاسوس";
- document.getElementById("currentPlayer").textContent="تحدثوا واسألوا بعضكم";
- document.getElementById("question").textContent=
- "كل لاعب يعطي تلميحًا عن الكلمة دون قولها. حاولوا اكتشاف الجاسوس!";
-}
-
-function startVote(){
- votes={};
- document.getElementById("voteList").innerHTML=players.map(p=>
- `<button class="gray" onclick="castVote('${escapeHTML(p)}')">${escapeHTML(p)}</button>`
- ).join("");
- document.getElementById("voteMessage").textContent="لم يبدأ التصويت";
- show("vote");
-}
-
-function castVote(p){
- votes[p]=(votes[p]||0)+1;
- document.getElementById("voteMessage").textContent="تم تسجيل صوت للاعب: "+p;
-}
-
-function finishVote(){
- let list=Object.entries(votes).sort((a,b)=>b[1]-a[1]);
- if(!list.length)return alert("لا توجد أصوات");
- let max=list[0][1];
- let winners=list.filter(x=>x[1]===max).map(x=>x[0]);
- let caught=winners.filter(p=>spies.includes(p));
- let msg="الأكثر تصويتًا: "+winners.join(" و ");
- if(caught.length===spies.length&&spies.length)msg+=" — تم كشف كل الجواسيس!";
- else if(caught.length)msg+=" — تم كشف بعض الجواسيس.";
- else msg+=" — لم يتم كشف الجاسوس!";
- if(spies.length)msg+=" الكلمة كانت: "+secretWord;
- alert(msg);
- showRanking();
-}
-
-function showRanking(){
- let sorted=Object.entries(points).sort((a,b)=>b[1]-a[1]);
- document.getElementById("rankingList").innerHTML=
- sorted.map((x,i)=>`<div class="score"><span>${i+1}. ${escapeHTML(x[0])}</span><b>${x[1]} ⭐</b></div>`).join("");
- show("ranking");
-}
-
-function resetGame(){
- turn=0;round++;
- start();
-}
+$("createTab").onclick=()=>{tab="create";$("createTab").classList.add("active");$("joinTab").classList.remove("active");$("createFields").classList.remove("hidden");$("joinFields").classList.add("hidden")};
+$("joinTab").onclick=()=>{tab="join";$("joinTab").classList.add("active");$("createTab").classList.remove("active");$("joinFields").classList.remove("hidden");$("createFields").classList.add("hidden")};
+$("createBtn").onclick=createRoom;$("joinBtn").onclick=joinRoom;$("drawBtn").onclick=drawCard;$("pointBtn").onclick=awardPoint;$("nextBtn").onclick=nextTurn;$("copyBtn").onclick=copyCode;
+$("pauseBtn").onclick=()=>{paused=!paused;$("pauseBtn").textContent=paused?"استكمال المؤقت":"إيقاف المؤقت"};
+$("leaderBtn").onclick=showRanks;$("returnBtn").onclick=()=>{show("game");startTimer()};$("newRoomBtn").onclick=()=>{clearInterval(tick);room=null;show("lobby")};
+$("backLobbyBtn").onclick=()=>{clearInterval(tick);persist();room=null;show("lobby")};
+renderLobby();
 </script>
 </body>
 </html>
