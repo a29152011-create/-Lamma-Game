@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لَمّة | LAMMA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100d18;color:white;font-family:Tahoma,Arial}
+header{text-align:center;padding:35px 15px;background:linear-gradient(140deg,#55258c,#171020)}
+.logo{font-size:55px}
+h1{font-size:38px;margin:8px}
+header p{color:#dbc9f5}
+main{max-width:480px;margin:auto;padding:18px}
+.card{background:#211a2d;border:1px solid #49335e;border-radius:20px;padding:20px;margin:15px 0}
+h2{font-size:20px}
+input,select{width:100%;padding:14px;margin:7px 0;background:#130f1b;color:white;border:1px solid #62467d;border-radius:12px;font-size:16px}
+button{width:100%;padding:15px;margin-top:10px;border:0;border-radius:12px;background:#a878ff;color:#190d28;font-size:16px;font-weight:bold}
+.secondary{background:#39284e;color:white}
+.players{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.player{background:#493263;padding:9px 13px;border-radius:20px}
+#game{display:none}
+.question{text-align:center;font-size:23px;line-height:1.8;padding:25px 5px}
+.turn{text-align:center;color:#c9a9ff}
+.score{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #49335e}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎲</div>
+<h1>لَمّة</h1>
+<p>اللعبة أحلى لما نكون مع بعض ❤️</p>
+</header>
+<main>
+<section id="setup" class="card">
+<h2>👥 أضف أصحابك</h2>
+<input id="name" placeholder="اكتب اسم اللاعب">
+<button onclick="addPlayer()">إضافة لاعب</button>
+<div class="players" id="players"></div>
+<h2>🎮 نوع اللعبة</h2>
+<select id="category">
+<option value="all">كل الألعاب</option>
+<option value="q">أسئلة صراحة</option>
+<option value="d">تحديات</option>
+</select>
+<button onclick="startGame()">ابدأ اللعب 🚀</button>
+</section>
+<section id="game" class="card">
+<div class="turn" id="turn"></div>
+<div class="question" id="question"></div>
+<button onclick="next()">السؤال التالي</button>
+<button class="secondary" onclick="point()">إضافة نقطة ⭐</button>
+<h2>🏆 النقاط</h2>
+<div id="scores"></div>
+<button class="secondary" onclick="home()">إنهاء الجولة</button>
+</section>
+</main>
+<script>
+const cards=[
+["q","ما أجمل موقف حصل لك مع أصحابك؟"],
+["q","من أكثر شخص تثق به في المجموعة؟"],
+["q","ما حلمك الذي تريد تحقيقه؟"],
+["q","لو سافرت الآن، أين ستذهب؟"],
+["q","ما أكثر شيء يضحكك؟"],
+["q","ما الموهبة التي تتمنى امتلاكها؟"],
+["d","قلّد شخصية مشهورة لمدة 20 ثانية."],
+["d","غنّ أغنية بدون موسيقى."],
+["d","احكِ نكتة وحاول إضحاك الجميع."],
+["d","تحدث لمدة 30 ثانية دون قول أنا."],
+["d","مثّل فيلمًا بالإشارات."],
+["d","قل ثلاث صفات جميلة في صديقك."]
+];
+let players=[],scores={},turn=0,deck=[];
+function addPlayer(){
+let input=document.getElementById("name");
+let n=input.value.trim();
+if(!n)return;
+if(players.includes(n)){alert("الاسم موجود بالفعل");return;}
+players.push(n);scores[n]=0;input.value="";
+document.getElementById("players").innerHTML=players.map(p=>'<span class="player">'+safe(p)+'</span>').join("");
+}
+function safe(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function startGame(){
+if(players.length<2){alert("أضف لاعبين على الأقل");return;}
+let c=document.getElementById("category").value;
+deck=cards.filter(x=>c==="all"||x[0]===c);
+deck.sort(()=>Math.random()-.5);
+turn=0;
+document.getElementById("setup").style.display="none";
+document.getElementById("game").style.display="block";
+show();
+}
+function show(){
+if(!deck.length)deck=cards.slice().sort(()=>Math.random()-.5);
+document.getElementById("turn").textContent="دور: "+players[turn%players.length];
+document.getElementById("question").textContent=deck.pop()[1];
+render();
+}
+function next(){turn++;show();}
+function point(){
+let p=players[turn%players.length];
+scores[p]++;
+render();
+}
+function render(){
+document.getElementById("scores").innerHTML=players.map(p=>'<div class="score"><span>'+safe(p)+'</span><b>'+scores[p]+' ⭐</b></div>').join("");
+}
+function home(){
+document.getElementById("game").style.display="none";
+document.getElementById("setup").style.display="block";
+}
+</script>
+</body>
+</html>
