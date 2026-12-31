@@ -1,114 +1,334 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لَمّة | LAMMA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لَمّة LAMMA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100d18;color:white;font-family:Tahoma,Arial}
-header{text-align:center;padding:35px 15px;background:linear-gradient(140deg,#55258c,#171020)}
-.logo{font-size:55px}
-h1{font-size:38px;margin:8px}
-header p{color:#dbc9f5}
-main{max-width:480px;margin:auto;padding:18px}
-.card{background:#211a2d;border:1px solid #49335e;border-radius:20px;padding:20px;margin:15px 0}
-h2{font-size:20px}
-input,select{width:100%;padding:14px;margin:7px 0;background:#130f1b;color:white;border:1px solid #62467d;border-radius:12px;font-size:16px}
-button{width:100%;padding:15px;margin-top:10px;border:0;border-radius:12px;background:#a878ff;color:#190d28;font-size:16px;font-weight:bold}
-.secondary{background:#39284e;color:white}
-.players{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.player{background:#493263;padding:9px 13px;border-radius:20px}
-#game{display:none}
-.question{text-align:center;font-size:23px;line-height:1.8;padding:25px 5px}
-.turn{text-align:center;color:#c9a9ff}
-.score{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #49335e}
+body{margin:0;background:linear-gradient(145deg,#170c30,#49216d,#21103c);color:white;font-family:Arial;text-align:center;padding:15px;min-height:100vh}
+header{padding:18px}
+h1{font-size:42px;margin:5px;color:#e5c4ff}
+h2{color:#e4c6ff}
+.card{max-width:500px;margin:15px auto;background:#2b1648;border:1px solid #75469c;border-radius:20px;padding:20px;box-shadow:0 8px 25px #0005}
+input,select{width:100%;padding:14px;margin:7px 0;border:0;border-radius:10px;font-size:16px}
+button{width:100%;padding:14px;margin:6px 0;border:0;border-radius:12px;background:#914bda;color:white;font-size:17px;font-weight:bold}
+button.green{background:#218b61}
+button.red{background:#b93658}
+button.gray{background:#514064}
+.hidden{display:none}
+.player{padding:12px;margin:6px;background:#493064;border-radius:10px}
+.question{font-size:24px;line-height:1.8;margin:25px 0}
+.info{color:#d4b8f5}
+.score{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #65447d}
+.small{font-size:13px;color:#cbb6df}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">🎲</div>
+<div style="font-size:55px">🎲</div>
 <h1>لَمّة</h1>
-<p>اللعبة أحلى لما نكون مع بعض ❤️</p>
+<p>جمعتنا أحلى لعبة ❤️</p>
 </header>
-<main>
-<section id="setup" class="card">
-<h2>👥 أضف أصحابك</h2>
-<input id="name" placeholder="اكتب اسم اللاعب">
-<button onclick="addPlayer()">إضافة لاعب</button>
-<div class="players" id="players"></div>
-<h2>🎮 نوع اللعبة</h2>
-<select id="category">
-<option value="all">كل الألعاب</option>
-<option value="q">أسئلة صراحة</option>
-<option value="d">تحديات</option>
+
+<section id="home" class="card">
+<h2>اختار طريقة اللعب</h2>
+<button onclick="show('offline')">📱 لعب بدون إنترنت</button>
+<button onclick="show('online')">🌐 لعب أونلاين</button>
+</section>
+
+<section id="offline" class="card hidden">
+<h2>👥 اللاعبين</h2>
+<input id="playerName" placeholder="اسم اللاعب">
+<button onclick="addPlayer()">إضافة لاعب ➕</button>
+<div id="playerList"></div>
+<h2>🎮 اختار اللعبة</h2>
+<select id="gameType">
+<option value="spy">🕵️ الجاسوس والكلمة السرية</option>
+<option value="truth">❤️ الصراحة</option>
+<option value="dare">🔥 التحديات</option>
+<option value="quiz">🧠 معلومات عامة</option>
+<option value="all">🎲 كل الألعاب</option>
 </select>
-<button onclick="startGame()">ابدأ اللعب 🚀</button>
+<h2>📚 الفئة</h2>
+<select id="category">
+<option value="all">كل الفئات</option>
+<option value="animals">🐾 حيوانات</option>
+<option value="movies">🎬 أفلام</option>
+<option value="food">🍲 أكلات مصرية</option>
+<option value="clothes">👕 ملابس</option>
+<option value="places">🌍 أماكن</option>
+<option value="jobs">💼 وظائف</option>
+<option value="sports">⚽ رياضة</option>
+</select>
+<h2>إعدادات الجاسوس</h2>
+<select id="spyCount">
+<option value="1">جاسوس واحد</option>
+<option value="2">جاسوسان</option>
+<option value="3">ثلاثة جواسيس</option>
+</select>
+<button class="green" onclick="start()">ابدأ اللعبة 🚀</button>
+<button class="gray" onclick="show('home')">رجوع</button>
 </section>
-<section id="game" class="card">
-<div class="turn" id="turn"></div>
-<div class="question" id="question"></div>
-<button onclick="next()">السؤال التالي</button>
-<button class="secondary" onclick="point()">إضافة نقطة ⭐</button>
-<h2>🏆 النقاط</h2>
-<div id="scores"></div>
-<button class="secondary" onclick="home()">إنهاء الجولة</button>
+
+<section id="online" class="card hidden">
+<h2>🌐 اللعب أونلاين</h2>
+<p>سنجهز اتصال Firebase المجاني في الخطوة الخاصة به.</p>
+<input id="onlineName" placeholder="اسمك داخل اللعبة">
+<button onclick="alert('سنربط هذا الزر بغرف Firebase بعد إعداد المشروع')">إنشاء غرفة</button>
+<input id="roomCode" placeholder="أدخل كود الغرفة">
+<button onclick="alert('الانضمام للأونلاين يحتاج إعداد Firebase أولاً')">انضمام للغرفة</button>
+<p class="small">الغرف المباشرة والمزامنة ستعمل بعد ربط Firebase.</p>
+<button class="gray" onclick="show('home')">رجوع</button>
 </section>
-</main>
+
+<section id="game" class="card hidden">
+<p id="roundInfo" class="info"></p>
+<h2 id="currentPlayer"></h2>
+<div id="question" class="question"></div>
+<button onclick="nextQuestion()">التالي ➡️</button>
+<button class="green" onclick="addPoint()">⭐ إضافة نقطة</button>
+<button class="gray" onclick="showRanking()">🏆 ترتيب اللاعبين</button>
+<button class="red" onclick="startVote()">🗳️ التصويت</button>
+<button class="gray" onclick="show('offline')">القائمة الرئيسية</button>
+</section>
+
+<section id="secret" class="card hidden">
+<h2>🔒 تعليمات سرية</h2>
+<p id="secretPlayer"></p>
+<div class="question" id="secretMessage">اضغط لعرض مهمتك</div>
+<button onclick="revealSecret()">👁️ عرض المهمة</button>
+<button class="green" onclick="nextSecret()">اللاعب التالي</button>
+</section>
+
+<section id="vote" class="card hidden">
+<h2>🗳️ التصويت</h2>
+<p>اختار الشخص الذي تشك فيه</p>
+<div id="voteList"></div>
+<p id="voteMessage"></p>
+<button class="green" onclick="finishVote()">كشف النتيجة</button>
+<button class="gray" onclick="show('game')">رجوع</button>
+</section>
+
+<section id="ranking" class="card hidden">
+<h2>🏆 ترتيب اللاعبين</h2>
+<div id="rankingList"></div>
+<button class="green" onclick="show('game')">رجوع</button>
+<button class="red" onclick="resetGame()">جولة جديدة</button>
+</section>
+
 <script>
-const cards=[
-["q","ما أجمل موقف حصل لك مع أصحابك؟"],
-["q","من أكثر شخص تثق به في المجموعة؟"],
-["q","ما حلمك الذي تريد تحقيقه؟"],
-["q","لو سافرت الآن، أين ستذهب؟"],
-["q","ما أكثر شيء يضحكك؟"],
-["q","ما الموهبة التي تتمنى امتلاكها؟"],
-["d","قلّد شخصية مشهورة لمدة 20 ثانية."],
-["d","غنّ أغنية بدون موسيقى."],
-["d","احكِ نكتة وحاول إضحاك الجميع."],
-["d","تحدث لمدة 30 ثانية دون قول أنا."],
-["d","مثّل فيلمًا بالإشارات."],
-["d","قل ثلاث صفات جميلة في صديقك."]
+const data={
+animals:["أسد","فيل","قطة","حصان","جمل","نمر","أرنب","تمساح"],
+movies:["الفيل الأزرق","عسل أسود","إكس لارج","الناظر","اللمبي","كده رضا"],
+food:["كشري","ملوخية","فول","طعمية","محشي","كشري إسكندراني","فتة"],
+clothes:["قميص","بنطلون","جاكيت","حذاء","قبعة","فستان"],
+places:["القاهرة","الإسكندرية","الأهرامات","شرم الشيخ","الأقصر"],
+jobs:["طبيب","مهندس","مدرس","طيار","شرطي","محامي"],
+sports:["كرة القدم","السباحة","كرة السلة","التنس","الملاكمة"]
+};
+
+const truth=[
+"ما أكبر سر تحتفظ به؟",
+"من أكثر شخص تثق فيه؟",
+"ما أكثر موقف محرج حدث لك؟",
+"ما حلمك الأكبر؟",
+"ما أكثر شيء تخاف منه؟",
+"من أقرب صديق لك؟",
+"ما الشيء الذي تريد تغييره في حياتك؟",
+"ما أجمل ذكرى عندك؟"
 ];
-let players=[],scores={},turn=0,deck=[];
+
+const dares=[
+"غن أغنية لمدة 20 ثانية.",
+"قلد أحد الموجودين.",
+"احك نكتة تضحك الجميع.",
+"تحدث بصوت طفل لمدة دقيقة.",
+"ارقص لمدة 15 ثانية.",
+"قل ثلاث صفات جميلة في الشخص بجانبك.",
+"مثل مشهدًا سينمائيًا.",
+"تحدث دون أن تضحك لمدة دقيقة."
+];
+
+const quiz=[
+"ما عاصمة مصر؟",
+"كم عدد أيام السنة العادية؟",
+"ما أكبر كوكب في المجموعة الشمسية؟",
+"ما الحيوان المعروف بسفينة الصحراء؟",
+"كم عدد ألوان قوس قزح؟",
+"ما عاصمة السعودية؟"
+];
+
+let players=[];
+let points={};
+let turn=0;
+let round=1;
+let spies=[];
+let secretWord="";
+let votes={};
+let currentDeck=[];
+let secretOrder=[];
+let secretIndex=0;
+let gameType="spy";
+
+function show(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+}
+
 function addPlayer(){
-let input=document.getElementById("name");
-let n=input.value.trim();
-if(!n)return;
-if(players.includes(n)){alert("الاسم موجود بالفعل");return;}
-players.push(n);scores[n]=0;input.value="";
-document.getElementById("players").innerHTML=players.map(p=>'<span class="player">'+safe(p)+'</span>').join("");
+ let input=document.getElementById("playerName");
+ let name=input.value.trim();
+ if(!name)return alert("اكتب اسم اللاعب");
+ if(players.includes(name))return alert("الاسم موجود");
+ players.push(name);
+ points[name]=0;
+ input.value="";
+ renderPlayers();
 }
-function safe(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function startGame(){
-if(players.length<2){alert("أضف لاعبين على الأقل");return;}
-let c=document.getElementById("category").value;
-deck=cards.filter(x=>c==="all"||x[0]===c);
-deck.sort(()=>Math.random()-.5);
-turn=0;
-document.getElementById("setup").style.display="none";
-document.getElementById("game").style.display="block";
-show();
+
+function renderPlayers(){
+ document.getElementById("playerList").innerHTML=
+ players.map((p,i)=>`<div class="player">${i+1} - ${escapeHTML(p)}</div>`).join("");
 }
-function show(){
-if(!deck.length)deck=cards.slice().sort(()=>Math.random()-.5);
-document.getElementById("turn").textContent="دور: "+players[turn%players.length];
-document.getElementById("question").textContent=deck.pop()[1];
-render();
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
-function next(){turn++;show();}
-function point(){
-let p=players[turn%players.length];
-scores[p]++;
-render();
+
+function shuffle(a){
+ return [...a].sort(()=>Math.random()-.5);
 }
-function render(){
-document.getElementById("scores").innerHTML=players.map(p=>'<div class="score"><span>'+safe(p)+'</span><b>'+scores[p]+' ⭐</b></div>').join("");
+
+function start(){
+ if(players.length<3)return alert("أضف 3 لاعبين على الأقل");
+ gameType=document.getElementById("gameType").value;
+ turn=0;round=1;
+ if(gameType==="spy"){
+  startSpy();
+ }else{
+  buildDeck();
+  show("game");
+  nextQuestion();
+ }
 }
-function home(){
-document.getElementById("game").style.display="none";
-document.getElementById("setup").style.display="block";
+
+function buildDeck(){
+ let cat=document.getElementById("category").value;
+ let questions=[];
+ if(gameType==="truth"||gameType==="all")questions.push(...truth);
+ if(gameType==="dare"||gameType==="all")questions.push(...dares);
+ if(gameType==="quiz"||gameType==="all")questions.push(...quiz);
+ if(gameType==="all"||gameType==="spy"){
+  Object.keys(data).forEach(k=>{
+   if(cat==="all"||cat===k)questions.push(...data[k].map(w=>"اذكر شيئًا متعلقًا بالكلمة: "+w));
+  });
+ }
+ currentDeck=shuffle(questions);
+}
+
+function nextQuestion(){
+ if(!currentDeck.length){
+  buildDeck();
+  round++;
+ }
+ document.getElementById("roundInfo").textContent="الجولة "+round;
+ document.getElementById("currentPlayer").textContent="دور: "+players[turn];
+ document.getElementById("question").textContent=currentDeck.pop();
+ turn=(turn+1)%players.length;
+}
+
+function addPoint(){
+ let p=players[(turn-1+players.length)%players.length];
+ points[p]++;
+ alert("⭐ نقطة لـ "+p);
+}
+
+function startSpy(){
+ let cat=document.getElementById("category").value;
+ let keys=Object.keys(data);
+ if(cat==="all")cat=keys[Math.floor(Math.random()*keys.length)];
+ let words=data[cat];
+ secretWord=words[Math.floor(Math.random()*words.length)];
+ let count=Math.min(Number(document.getElementById("spyCount").value),players.length-1);
+ spies=shuffle(players).slice(0,count);
+ secretOrder=shuffle(players);
+ secretIndex=0;
+ show("secret");
+ displaySecret();
+}
+
+function displaySecret(){
+ document.getElementById("secretPlayer").textContent=
+ "مرر الهاتف إلى: "+secretOrder[secretIndex];
+ document.getElementById("secretMessage").textContent="اضغط عرض المهمة بعد استلام الهاتف";
+}
+
+function revealSecret(){
+ let p=secretOrder[secretIndex];
+ document.getElementById("secretMessage").textContent=
+ spies.includes(p)?"🕵️ أنت الجاسوس! حاول اكتشاف الكلمة.":"🔑 الكلمة السرية: "+secretWord;
+}
+
+function nextSecret(){
+ secretIndex++;
+ if(secretIndex>=secretOrder.length){
+  startSpyRound();
+  return;
+ }
+ displaySecret();
+}
+
+function startSpyRound(){
+ show("game");
+ document.getElementById("roundInfo").textContent="🕵️ بدأت جولة الجاسوس";
+ document.getElementById("currentPlayer").textContent="تحدثوا واسألوا بعضكم";
+ document.getElementById("question").textContent=
+ "كل لاعب يعطي تلميحًا عن الكلمة دون قولها. حاولوا اكتشاف الجاسوس!";
+}
+
+function startVote(){
+ votes={};
+ document.getElementById("voteList").innerHTML=players.map(p=>
+ `<button class="gray" onclick="castVote('${escapeHTML(p)}')">${escapeHTML(p)}</button>`
+ ).join("");
+ document.getElementById("voteMessage").textContent="لم يبدأ التصويت";
+ show("vote");
+}
+
+function castVote(p){
+ votes[p]=(votes[p]||0)+1;
+ document.getElementById("voteMessage").textContent="تم تسجيل صوت للاعب: "+p;
+}
+
+function finishVote(){
+ let list=Object.entries(votes).sort((a,b)=>b[1]-a[1]);
+ if(!list.length)return alert("لا توجد أصوات");
+ let max=list[0][1];
+ let winners=list.filter(x=>x[1]===max).map(x=>x[0]);
+ let caught=winners.filter(p=>spies.includes(p));
+ let msg="الأكثر تصويتًا: "+winners.join(" و ");
+ if(caught.length===spies.length&&spies.length)msg+=" — تم كشف كل الجواسيس!";
+ else if(caught.length)msg+=" — تم كشف بعض الجواسيس.";
+ else msg+=" — لم يتم كشف الجاسوس!";
+ if(spies.length)msg+=" الكلمة كانت: "+secretWord;
+ alert(msg);
+ showRanking();
+}
+
+function showRanking(){
+ let sorted=Object.entries(points).sort((a,b)=>b[1]-a[1]);
+ document.getElementById("rankingList").innerHTML=
+ sorted.map((x,i)=>`<div class="score"><span>${i+1}. ${escapeHTML(x[0])}</span><b>${x[1]} ⭐</b></div>`).join("");
+ show("ranking");
+}
+
+function resetGame(){
+ turn=0;round++;
+ start();
 }
 </script>
 </body>
